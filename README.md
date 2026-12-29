@@ -94,18 +94,20 @@ How it was checked: one person judged a short moving picture of every possible c
 Try it on your own clip, with the improved detector in `weights/`:
 
 ```
-pip install -e .
+pip install -c constraints.txt -e .
 bdtraffic track --weights weights/improved.pt --video clip.mp4 --out tracks
 bdtraffic count --tracks tracks/botsort.csv --line 0,540 1920,540
 bdtraffic draw --tracks tracks/botsort.csv --video clip.mp4 --line 0,540 1920,540 --out tracked.mp4
 ```
 
-The line is given as two points in pixels. A vehicle counts once, when the middle of its box's lower edge crosses it. `demo/app.py` does the same in the browser (`pip install -e ".[demo]"`, with `weights/improved.pt` in `BDTRAFFIC_WEIGHTS`).
+The line is given as two points in pixels. A vehicle counts once, when the middle of its box's lower edge crosses it. `demo/app.py` does the same in the browser (`pip install -c constraints.txt -e ".[demo]"`, with `weights/improved.pt` in `BDTRAFFIC_WEIGHTS`).
+
+`constraints.txt` holds the exact package versions that the tests pass with. They install on Windows, Linux and Mac with Python 3.11 to 3.14; the tests run on Windows with 3.14 and on Linux with 3.12. Leave out `-c constraints.txt` to get newer ones.
 
 To train and compare the detectors:
 
 ```
-pip install -e ".[distill,track,export,dev]"   # distillation needs Python below 3.14
+pip install -e ".[distill,track,export,dev]"   # distillation needs Python below 3.14; without constraints.txt, as on Kaggle
 bdtraffic data --prepared PREPARED --source PHOTOS --data data/yolo
 bdtraffic run distill_scratch dinov3 --data data/yolo
 bdtraffic evaluate dinov3 --data data/yolo
