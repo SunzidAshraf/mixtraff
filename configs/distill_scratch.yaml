@@ -1,0 +1,2 @@
+base: _distill
+distill: {model: ultralytics/yolo26s.yaml}

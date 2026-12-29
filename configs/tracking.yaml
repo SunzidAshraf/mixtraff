@@ -1,0 +1,14 @@
+# Detector settings are the same for every tracker. Photos are read at the detector's training size.
+detector: {conf: 0.1, agnostic_nms: true}
+trackers:              # Ultralytics defaults
+  botsort: {}
+  bytetrack: {}
+  ocsort: {}
+  deepocsort: {}
+  fasttrack: {}
+  tracktrack: {}
+  ultralytics-tracker: {}
+extra:                 # version 2; compare these on the tuning clip only
+  botsort_reid: {from: botsort, with_reid: true}
+  deepocsort_reid: {from: deepocsort, with_reid: true}
+  tracktrack_reid: {from: tracktrack, with_reid: true}

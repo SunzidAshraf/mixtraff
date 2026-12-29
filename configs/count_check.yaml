@@ -1,0 +1,31 @@
+# For tools/make_count_check.py. Points are in pixels, measured from the top left corner.
+first: [day_footbridge, day_main_road, night_main_road]   # version 1
+later: [day_mirpur, night_curve]                          # version 2
+lines:   # the same counting lines as in notebook 11
+  day_footbridge: [[430, 800], [1230, 640]]
+  day_main_road: [[200, 730], [1500, 730]]
+  night_main_road: [[200, 760], [1700, 760]]
+  day_mirpur: [[120, 780], [1060, 760]]
+  night_curve: [[0, 620], [1920, 720]]
+# Vehicles that no tracker found near the line, spotted by eye: frame, how far along the line (0 to 1), type
+by_eye:
+  day_mirpur:
+    - [230, 0.587, rickshaw]
+    - [355, 0.497, motorbike]
+    - [388, 0.273, rickshaw]
+    - [394, 0.300, rickshaw]
+    - [458, 0.433, easybike]
+    - [478, 0.477, motorbike]
+  night_curve:
+    - [100, 0.672, motorbike]
+    - [148, 0.092, motorbike]
+    - [312, 0.039, bicycle]
+    - [392, 0.217, bus]
+    - [447, 0.121, motorbike]
+    - [630, 0.077, motorbike]
+# Pictures to look at again with longer footage: number, and the picture it may repeat (null: slow, parked or unclear)
+second_look:
+  day_footbridge: {2: null, 7: null, 12: null, 15: 13, 17: null, 21: null, 25: null, 31: null}
+  night_main_road: {3: 2, 4: 14, 5: null, 10: 8, 11: null, 13: 14, 18: 14, 20: 14, 23: 19}
+  day_mirpur: {10: 12, 11: null, 17: 15, 25: 24, 36: 35, 37: null}
+  night_curve: {12: 13, 40: 44, 62: null, 66: 63, 83: 82}

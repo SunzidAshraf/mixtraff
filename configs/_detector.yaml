@@ -1,0 +1,16 @@
+# Settings every detector shares. Only `weights` (and `data` for the Dhaka-AI-only detector) may differ.
+kind: train
+data: both
+train:
+  epochs: 80
+  imgsz: 960
+  batch: 32            # over both GPUs
+  seed: 42
+  patience: 0          # early stopping off, so every detector trains for the same time
+  optimizer: AdamW     # fixed, because "auto" can pick a different optimizer for a different run length
+  lr0: 0.001
+  cos_lr: true
+  close_mosaic: 10
+  hsv_s: 0.5
+  deterministic: false # the seed is fixed, but multi-GPU runs still vary slightly
+  workers: 2           # per GPU; Kaggle has 4 CPU cores

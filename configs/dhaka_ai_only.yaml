@@ -1,0 +1,4 @@
+# Same number of training steps as the others: its photo list is repeated to the same length.
+base: _detector
+weights: yolo26s.pt
+data: dhaka_ai_only

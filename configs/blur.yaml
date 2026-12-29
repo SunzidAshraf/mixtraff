@@ -1,0 +1,9 @@
+# Hides faces and number plates. Chosen on 80 labelled overbridge frames (669 vehicles, day and night), each blurred
+# and then searched with our own detector. It found 72% of the vehicles as filmed and 70% after this blur; rickshaws
+# lose most (66% and 61%). A head cut-off of 0.05 hides more riders, but costs another 4% of the rickshaws.
+people: weights/yolo26m.pt   # a COCO detector, for people; our own detector, for plates, comes from --weights
+detector: {conf: 0.05, imgsz: 1280, max_det: 600}
+people_conf: 0.1
+closer_look: {imgsz: 1920, every: 4}   # a second search for people; without it 1 in 10 is missed
+every: 2                     # look at every 2nd frame; `hold` covers the ones between
+hold: 5                      # also blur each spot this many frames before and after it was found

@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bdtraffic"
+version = "0.1.0"
+description = "Detect, track and count vehicles in mixed Bangladeshi traffic"
+readme = "README.md"
+license = "AGPL-3.0-only"
+requires-python = ">=3.10"
+dependencies = [
+    "ultralytics==8.4.255",
+    "faster-coco-eval>=1.6.3",
+    "imageio-ffmpeg",
+    "lap==0.5.14",
+    "opencv-python",
+    "pandas",
+    "pillow",
+    "pyyaml",
+    "scipy",
+]
+
+[project.optional-dependencies]
+distill = ["lightly-train==0.18.2"]   # needs Python below 3.14
+track = ["trackeval==1.3.0"]
+export = ["onnx", "onnxruntime"]
+demo = ["gradio>=5"]
+dev = ["pytest", "ruff"]
+
+[project.scripts]
+bdtraffic = "bdtraffic.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: trains or runs a tiny model on the CPU"]
+
+[tool.ruff]
+line-length = 120
+extend-exclude = ["notebooks", "scripts", "data"]   # notebooks are kept as they ran
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

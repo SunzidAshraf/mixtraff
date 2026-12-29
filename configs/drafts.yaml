@@ -1,0 +1,4 @@
+# Draft labels for the clips: one tracker, and only fairly sure boxes, so there is less to delete by hand.
+detector: {conf: 0.25, agnostic_nms: true}
+trackers:
+  botsort: {}

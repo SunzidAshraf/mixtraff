@@ -1,0 +1,4 @@
+# A larger detector that drafts the labels for the overbridge clips.
+base: _detector
+weights: yolo26m.pt
+train: {batch: 16}

@@ -1,0 +1,10 @@
+# Trained after the comparison, from the same starting weights as its winner (`bdtraffic run improved --like NAME`).
+# Night photos and legunas are shown twice, so 70 epochs are about as many steps as 80 epochs for the others.
+base: _detector
+weights: null          # set by --like
+data: improved
+train:
+  epochs: 70
+  imgsz: 1280
+  batch: 16            # larger photos need more memory
+  hsv_v: 0.6           # more variation in brightness than the default 0.4

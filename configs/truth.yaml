@@ -1,0 +1,12 @@
+# The part of each clip that is scored with corrected boxes: 5 seconds, and only vehicles on the road.
+# A box counts when the middle of its lower edge is inside the zone (pixels). Kerbs, stalls, parked vehicles and the
+# far distance are left out, the same way for the truth and for every tracker.
+day_footbridge:
+  frames: [156, 305]
+  zone: [[690, 600], [1010, 600], [1040, 740], [1010, 900], [1000, 1090], [0, 1090], [0, 1010]]
+day_main_road:
+  frames: [138, 287]
+  zone: [[0, 760], [640, 690], [690, 640], [1230, 640], [1300, 700], [1920, 900], [1920, 1090], [0, 1090]]
+night_main_road:
+  frames: [107, 256]
+  zone: [[0, 790], [600, 745], [690, 690], [980, 660], [1250, 660], [1440, 760], [1780, 1090], [0, 1090]]

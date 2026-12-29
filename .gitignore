@@ -1,0 +1,15 @@
+data/
+runs/
+build/
+dist/
+*.egg-info/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.venv/
+*.pt
+!/weights/improved.pt
+*.onnx
+/*.mp4
+/checked_boxes*.json
+/count_answers*.json

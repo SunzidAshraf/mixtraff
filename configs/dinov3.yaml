@@ -1,0 +1,2 @@
+base: _detector
+weights: run:distill_scratch      # the output of that run

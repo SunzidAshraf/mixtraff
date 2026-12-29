@@ -1,0 +1,17 @@
+# DINOv3 to YOLO26s. Labels are never read.
+kind: distill
+distill:
+  method: distillation
+  method_args: {teacher: dinov3/vitb16}
+  epochs: 100
+  batch_size: 64       # over both GPUs
+  num_workers: 2       # per GPU
+  precision: 16-mixed
+  seed: 42
+  optim: adamw
+  optim_args: {lr: 0.001, weight_decay: 0.000001}
+  transform_args:
+    image_size: [384, 384]
+    random_resize: {min_scale: 0.5, max_scale: 1.0}
+    random_flip: {horizontal_prob: 0.5, vertical_prob: 0.0}
+    random_gray_scale: null

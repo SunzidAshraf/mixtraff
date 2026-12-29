@@ -1,0 +1,9 @@
+# Continues from the improved detector with 2,500 day photos turned into night ones added (`bdtraffic night`).
+# Fewer and smaller steps than a full training, because it starts from a finished detector.
+base: improved
+weights: run:improved
+data: night
+train:
+  epochs: 30
+  lr0: 0.0004
+  close_mosaic: 5

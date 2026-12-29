@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Count check</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1b1f24;--soft:#5a6472;--line:#d5dae1;--main:#1f5fbf;--on:#e6effc}
+@media (prefers-color-scheme:dark){:root{--bg:#14171b;--card:#1e2329;--ink:#eceff3;--soft:#a3adba;--line:#39414c;--main:#7db0ff;--on:#22344f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,"Segoe UI",sans-serif}
+main{max-width:900px;margin:0 auto;padding:16px}h1{font-size:20px;margin:0}
+.top{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.clips{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer}
+button:hover{border-color:var(--main)}button:focus-visible{outline:3px solid var(--main);outline-offset:2px}
+button[aria-pressed=true]{border-color:var(--main);background:var(--on);font-weight:600}
+.primary{background:var(--main);border-color:var(--main);color:var(--card);font-weight:600}
+.work{display:grid;grid-template-columns:400px 1fr;gap:20px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+@media (max-width:760px){.work{grid-template-columns:1fr}}
+.film{width:100%;max-width:400px;aspect-ratio:1;background-size:900% 100%;border-radius:8px;background-color:#000}
+.group{display:grid;gap:6px;margin:6px 0 14px}.types{grid-template-columns:1fr 1fr}
+.group button{text-align:left}kbd{float:right;color:var(--soft);font:13px system-ui}
+.soft{color:var(--soft);font-size:14px}h2{font-size:16px;margin:0 0 4px}
+.recent{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}.recent button{padding:3px;font-size:13px;text-align:center}
+.recent i{display:block;width:76px;height:76px;background-size:900% 100%;background-position:50% 0;border-radius:5px}
+[hidden]{display:none!important}details{margin:12px 0}summary{cursor:pointer}input[type=number]{font:inherit;width:64px;padding:4px;background:var(--bg);color:inherit;border:1px solid var(--line);border-radius:6px}
+video{width:100%;border-radius:8px}label{display:inline-flex;gap:6px;align-items:center;margin:4px 12px 4px 0}
+</style></head><body><main>
+<div class="top"><h1>Count check</h1><span class="soft" id="total" aria-live="polite"></span><button class="primary" id="save">Save answers</button></div>
+<div class="clips" id="clips"></div>
+<details id="help" open><summary><b>How to do it</b></summary><p id="again" hidden><b>This is a short second look.</b> These pictures cover more time, so slow vehicles show their movement. When there is a second picture below, answer <b>Same vehicle</b> if both show the same one, and <b>Yes</b> if they are two different vehicles that both crossed.</p><p>
+Look at the vehicle in the <b>yellow box</b>. Did its <b>wheels pass over the white line</b>, in either direction?
+Pick an answer, and correct the type if it's wrong. Answers are kept in this browser as you go, so you can stop and come back.
+When you finish a clip or want to stop, press <b>Save answers</b>.</p>
+<p class="soft">Car includes SUVs, taxis, microbuses and ambulances. Rickshaw means pedal rickshaw. Other means truck, pickup, easy bike,
+bicycle, leguna or pedal van. The yellow box can be a little off, and some vehicles may have none of their wheels in view:
+judge by where they would touch the road. The same vehicle can come up twice: answer Yes once, then Same. Night pictures are brightened.</p></details>
+<section class="work" id="work"><div><div class="film" id="film" role="img"></div>
+<div class="top" style="margin-top:10px"><button id="back">← Back</button><span id="where"></span><button id="next">Next →</button></div>
+<div id="other" hidden><h2 style="margin-top:14px">Compare with this one</h2><div class="film" id="film2" role="img" aria-label="Moving picture of the other vehicle" style="max-width:260px"></div></div><p class="soft">Keys: 1–5 to answer, ← and → to move, space to pause.</p></div>
+<div><h2>Type</h2><div class="group types" id="types"></div><h2>Did it cross the line?</h2><div class="group" id="answers"></div></div></section>
+<h2 id="before" style="margin-top:16px">The ones just before this</h2><div class="recent" id="recent"></div>
+<details id="missed"><summary><b>Did this sheet miss a vehicle in this clip?</b> (optional, after the last picture)</summary>
+<p class="soft">Watch the clip and add only vehicles that crossed the line and had no picture here.</p>
+<div style="position:relative"><video id="video" controls muted preload="none"></video></div><div id="extra"></div></details>
+</main><script>
+const D=/*DATA*/;
+const NAMES={day_footbridge:"Day, footbridge",day_main_road:"Day, main road",night_main_road:"Night, main road",day_mirpur:"Day, Mirpur",night_curve:"Night, curve"};
+const TYPES={rickshaw:"Rickshaw",cng:"CNG",bus:"Bus",car:"Car",motorbike:"Motorbike",other:"Other"};
+const ANSWERS=[["crossed","Yes, it crossed"],["no","No: parked, or didn't reach the line"],["not_vehicle","Not a vehicle, or the box is empty"],["same",D.again?"Same vehicle as the one to compare":"Same vehicle as an earlier picture"],["unsure","Can't tell"]];
+const KEY="bdtraffic-count-check-"+(D.again?2:1),$=i=>document.getElementById(i);
+let S={answers:{},types:{},extra:{},at:0};try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+let k=Math.min(S.at||0,D.items.length-1),t=0,paused=false,wait=null;
+const keep=()=>{S.at=k;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const pic=n=>`url("${D.folder}/${n}.jpg")`,inClip=c=>D.items.filter(i=>i.clip===c),done=c=>inClip(c).filter(i=>S.answers[i.name]).length;
+function make(box,list,on,act){box.replaceChildren(...list.map(([v,label,key])=>{const b=document.createElement("button");b.textContent=label;if(key){const h=document.createElement("kbd");h.textContent=key;b.append(h)}b.setAttribute("aria-pressed",on===v);b.onclick=()=>act(v);return b}))}
+function go(n){clearTimeout(wait);wait=null;k=Math.max(0,Math.min(D.items.length-1,n));t=0;show()}
+function answer(v){const i=D.items[k];S.answers[i.name]=v;S.types[i.name]=S.types[i.name]||i.type;show();clearTimeout(wait);if(k<D.items.length-1)wait=setTimeout(()=>go(k+1),250)}
+function show(){const i=D.items[k],c=inClip(i.clip),n=c.indexOf(i);keep();
+$("film").style.backgroundImage=pic(i.name);$("film").setAttribute("aria-label","Moving picture of vehicle "+(n+1));
+$("other").hidden=!i.compare;$("film2").style.backgroundImage=i.compare?pic(i.compare):"";
+$("where").textContent=`${NAMES[i.clip]||i.clip}: ${n+1} of ${c.length}`;
+$("total").textContent=`${Object.keys(S.answers).length} of ${D.items.length} answered`;
+make($("types"),Object.entries(TYPES),S.types[i.name]||i.type,v=>{S.types[i.name]=v;show()});
+make($("answers"),ANSWERS.map(([v,l],j)=>[v,l,j+1]),S.answers[i.name],answer);
+make($("clips"),[...D.first,...D.later].map(c=>[c,`${NAMES[c]||c} ${done(c)}/${inClip(c).length}${D.later.includes(c)?" (can wait)":""}`]),i.clip,c=>{const l=inClip(c);go(D.items.indexOf(l.find(x=>!S.answers[x.name])||l[0]))});
+$("recent").replaceChildren(...c.slice(Math.max(0,n-7),n).map(x=>{const b=document.createElement("button"),p=document.createElement("i");p.style.backgroundImage=pic(x.name);b.append(p,String(c.indexOf(x)+1));b.setAttribute("aria-label","Go to picture "+(c.indexOf(x)+1));b.onclick=()=>go(D.items.indexOf(x));return b}));
+const src=`../upload/${i.clip}.mp4`;if($("video").getAttribute("src")!==src)$("video").setAttribute("src",src);
+$("extra").replaceChildren(...Object.entries(TYPES).map(([v,l])=>{const e=document.createElement("label"),f=document.createElement("input");f.type="number";f.min=0;f.value=(S.extra[i.clip]||{})[v]||0;f.oninput=()=>{(S.extra[i.clip]=S.extra[i.clip]||{})[v]=Math.max(0,+f.value||0);keep()};e.append(l,f);return e}));
+if(D.items[k+1])new Image().src=`${D.folder}/${D.items[k+1].name}.jpg`}
+setInterval(()=>{if(paused)return;$("film").style.backgroundPosition=$("film2").style.backgroundPosition=`${t*12.5}% 0`;t=(t+1)%9},170);
+$("back").onclick=()=>go(k-1);$("next").onclick=()=>go(k+1);
+$("save").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({answers:S.answers,types:S.types,extra:S.extra,same_as:Object.fromEntries(D.items.filter(i=>i.compare&&S.answers[i.name]==="same").map(i=>[i.name,i.compare]))},null,1)],{type:"application/json"}));a.download=D.again?"count_answers_2.json":"count_answers.json";a.click()};
+addEventListener("keydown",e=>{if(e.target.matches("input,video")||e.ctrlKey||e.metaKey||e.altKey)return;
+if(e.key>="1"&&e.key<="5")answer(ANSWERS[e.key-1][0]);else if(e.key==="ArrowLeft")go(k-1);else if(e.key==="ArrowRight")go(k+1);else if(e.key===" "&&!e.target.matches("button,summary")){paused=!paused;e.preventDefault()}});
+$("again").hidden=!D.again;$("missed").hidden=D.again;$("recent").hidden=D.again;$("before").hidden=D.again;show();
+</script></body></html>

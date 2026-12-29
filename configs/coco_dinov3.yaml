@@ -1,0 +1,2 @@
+base: _detector
+weights: run:distill_coco
