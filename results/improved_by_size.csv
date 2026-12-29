@@ -1,0 +1,7 @@
+part,map_small,map_medium,map_large
+test_dhaka_ai,0.284,0.457,0.651
+test_dhaka_ai_day,0.292,0.463,0.639
+test_dhaka_ai_night,0.057,0.364,0.625
+test_bnvd,0.283,0.484,0.693
+test_bnvd_day,0.287,0.488,0.695
+test_bnvd_night,0.605,0.429,0.577

@@ -37,7 +37,7 @@ The last column is the share of rickshaws, CNGs, buses, cars and motorbikes foun
 - **DINOv3 distillation helps a little from a random start, but not clearly on top of COCO.** COCO was ahead on the validation photos and COCO then DINOv3 on the test photos, so the two are level.
 - **Imitated night photos didn't work.** Training further with 2,500 day photos darkened to look like night lowered the validation scores, also on real night photos (0.246 to 0.185). That detector was dropped before the test.
 
-Each detector was trained once, so differences of 0.01 to 0.02 may be chance. Only 10 of the Dhaka-AI test photos were taken at night. `results/detectors_test.csv` has every score, also for day and night.
+Each detector was trained once, so differences of 0.01 to 0.02 may be chance. Only 10 of the Dhaka-AI test photos were taken at night. `results/detectors_test.csv` has every score, also for day and night. The [model card](MODEL_CARD.md) shows the improved detector's scores by vehicle type and size, its speed and its limits.
 
 ## Tracking result
 
@@ -132,7 +132,7 @@ Every run has one settings file in `configs/`. A stopped run, for example by a K
 | Folder | What it holds |
 |---|---|
 | `src/bdtraffic` | The package behind the `bdtraffic` command |
-| `weights` | The improved detector (YOLO26s, 1280 px, ten vehicle types) |
+| `weights` | The improved detector (YOLO26s, 1280 px, ten vehicle types), described in the [model card](MODEL_CARD.md) |
 | `configs` | Settings for every detector, tracker and clip |
 | `notebooks` | The Kaggle notebooks, in the order they ran: 01 to 03 check and prepare the photos, 04 to 10 train and compare the detectors, 11 tracks the clips, 12 and 13 make the improved detector, 14 is the night experiment, 15 the final test. `tools/make_kaggle_notebook.py` writes those from 04 on, with a copy of the package inside |
 | `results` | Every score, the checked crossings and the true boxes |
