@@ -40,7 +40,7 @@ markers = ["slow: trains or runs a tiny model on the CPU"]
 
 [tool.ruff]
 line-length = 120
-extend-exclude = ["notebooks", "scripts", "data"]   # notebooks are kept as they ran
+extend-exclude = ["*.ipynb", "scripts", "data"]   # notebooks are kept as they ran
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]

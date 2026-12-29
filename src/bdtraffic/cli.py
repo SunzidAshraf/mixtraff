@@ -105,6 +105,13 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("--line", type=point, nargs=2, required=True, metavar="X,Y")
     p.add_argument("--out", type=Path, required=True, help="the .mp4 file to write")
 
+    p = add("demo", "Track one clip and count the vehicles that cross a level line, in one go.")
+    p.add_argument("--video", type=Path, required=True)
+    p.add_argument("--out", type=Path, required=True, help="folder for tracked.mp4 and counts.csv")
+    p.add_argument("--weights", type=Path, default=Path("weights/improved.pt"))
+    p.add_argument("--tracker", default="botsort")
+    p.add_argument("--line-height", type=float, default=60, help="the counting line, %% from the top")
+
     p = add("export", "Export a detector to ONNX and compare it with the original.")
     p.add_argument("--weights", type=Path, required=True)
     p.add_argument("--photos", type=Path, required=True, help="a list of photos, such as val_dhaka_ai.txt")
@@ -234,6 +241,16 @@ def main(arguments: list[str] | None = None) -> None:
         from .draw import draw
 
         print(draw(a.video, pd.read_csv(a.tracks), a.out, tuple(a.line)))
+
+    elif a.command == "demo":
+        from .demo import process
+
+        try:
+            path, counts = process(a.video, a.out, a.weights, a.tracker, a.line_height, device=0 if gpus() else "cpu")
+        except ValueError as problem:
+            raise SystemExit(str(problem)) from problem
+        print(counts.to_string(index=False))
+        print(path)
 
     elif a.command == "export":
         from .export import export

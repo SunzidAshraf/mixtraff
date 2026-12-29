@@ -4,6 +4,8 @@ Detects, tracks and counts vehicles in mixed traffic: rickshaws, CNGs, buses, ca
 
 ![Tracked vehicles on a Dhaka main road, with a running count](docs/day.gif)
 
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/SunzidAshraf/mixtraff/blob/main/demo/mixtraff_demo.ipynb) Try it in your browser with the example clip or your own. You need a Google account.
+
 - **Detector:** a YOLO26s trained on two Bangladeshi datasets, chosen from six. On 481 Dhaka-AI test photos it scores 0.460 mAP50-95.
 - **Tracker:** BoT-SORT came first of seven, with HOTA 82.8 and IDF1 87.8.
 - **Counting:** it found 71 of the 79 vehicles that crossed a line in three clips, with 4 extra counts.
@@ -95,6 +97,12 @@ Try it on your own clip, with the improved detector in `weights/`:
 
 ```
 pip install -c constraints.txt -e .
+bdtraffic demo --video clip.mp4 --out result   # tracked.mp4 and counts.csv
+```
+
+Or step by step, with all seven trackers and your own counting line:
+
+```
 bdtraffic track --weights weights/improved.pt --video clip.mp4 --out tracks
 bdtraffic count --tracks tracks/botsort.csv --line 0,540 1920,540
 bdtraffic draw --tracks tracks/botsort.csv --video clip.mp4 --line 0,540 1920,540 --out tracked.mp4
@@ -139,6 +147,7 @@ Every run has one settings file in `configs/`. A stopped run, for example by a K
 | `notebooks` | The Kaggle notebooks, in the order they ran: 01 to 03 check and prepare the photos, 04 to 10 train and compare the detectors, 11 tracks the clips, 12 and 13 make the improved detector, 14 is the night experiment, 15 the final test. `tools/make_kaggle_notebook.py` writes those from 04 on, with a copy of the package inside |
 | `results` | Every score, the checked crossings and the true boxes |
 | `tools` | Pages for checking counts and boxes by eye, and their scoring |
+| `demo` | The Colab notebook, a web demo and a short example clip, blurred |
 | `tests` | Tests, also run by GitHub on every change |
 
 ## Data
