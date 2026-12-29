@@ -13,7 +13,7 @@ These are small tests. Each section below says how it was done and what to be ca
 ## What it compares
 
 - **Detectors:** four YOLO26s models that differ only in their starting weights: random, COCO, DINOv3-distilled, and COCO then DINOv3-distilled. A fifth, trained on Dhaka-AI only, shows what the second dataset adds.
-- **An improved detector**, trained afterwards from the winner's starting weights: larger photos, more night photos, and missing training labels filled in by a larger model. It is reported apart from the five.
+- **An improved detector**, trained afterwards from COCO weights, the winner on the validation photos: larger photos, more night photos, and missing training labels filled in by a larger model. It is reported apart from the five.
 - **Trackers:** the seven that come with Ultralytics, all fed by the same detector.
 - **Counts:** line crossings and unique IDs, checked by eye.
 
@@ -111,7 +111,7 @@ bdtraffic run distill_scratch dinov3 --data data/yolo
 bdtraffic evaluate dinov3 --data data/yolo
 bdtraffic plots
 bdtraffic improve --weights runs/prelabeller/weights/best.pt --data data/yolo --out new_labels
-bdtraffic run improved --like coco_dinov3 --data data/yolo   # needs `bdtraffic data --size 1280`
+bdtraffic run improved --like coco --data data/yolo   # needs `bdtraffic data --size 1280`
 bdtraffic export --weights runs/improved/weights/best.pt --photos data/yolo/val_dhaka_ai.txt --out onnx
 ```
 
@@ -132,7 +132,7 @@ Every run has one settings file in `configs/`. A stopped run, for example by a K
 | Folder | What it holds |
 |---|---|
 | `src/bdtraffic` | The package behind the `bdtraffic` command |
-| `weights` | The improved detector (YOLO26s, 1280 px, ten vehicle types) and the DINOv3 License |
+| `weights` | The improved detector (YOLO26s, 1280 px, ten vehicle types) |
 | `configs` | Settings for every detector, tracker and clip |
 | `notebooks` | The Kaggle notebooks, in the order they ran: 01 to 03 check and prepare the photos, 04 to 10 train and compare the detectors, 11 tracks the clips, 12 and 13 make the improved detector, 14 is the night experiment, 15 the final test. `tools/make_kaggle_notebook.py` writes those from 04 on, with a copy of the package inside |
 | `results` | Every score, the checked crossings and the true boxes |
@@ -164,4 +164,4 @@ The video clips are free footage from Pexels by Somogro Bangladesh, Jubayer Hoss
 
 The pipeline idea comes from Group 04's CSE445 report on tracking fish at the OBSEA observatory, East West University. This code is new.
 
-AGPL-3.0, as Ultralytics and LightlyTrain require. The detector in `weights/` started from weights distilled from DINOv3, so the [DINOv3 License](weights/DINOv3-LICENSE.md) applies to it too, including its limits on use.
+AGPL-3.0, as Ultralytics and LightlyTrain require. The detector in `weights/` started from COCO weights, so nothing in it comes from DINOv3. Weights that you distil from DINOv3 yourself also carry the [DINOv3 License](https://github.com/facebookresearch/dinov3/blob/main/LICENSE.md).

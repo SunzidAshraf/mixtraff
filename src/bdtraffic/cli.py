@@ -168,7 +168,7 @@ def main(arguments: list[str] | None = None) -> None:
             if a.like:
                 settings["weights"] = config.load(a.like, a.configs)["weights"]
             if settings["kind"] == "train" and not settings["weights"]:
-                raise SystemExit(f"{name} needs --like, such as --like coco_dinov3")
+                raise SystemExit(f"{name} needs --like, such as --like coco")
             if not execute(name, settings, a.data, a.runs, a.earlier, a.stop_at, gpus()):
                 sys.exit(0)  # the rest needs the next session
 
